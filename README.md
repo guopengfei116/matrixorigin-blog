@@ -101,6 +101,7 @@ Your Markdown content starts here...
 | `title_zh` | No | Chinese title (shown when user switches to 中文) |
 | `tag` | No | English tag label, e.g. `Announcement`, `Tutorial`, `Case Study` |
 | `tag_zh` | No | Chinese tag label |
+| `topic` | Published Knowledge Hub articles only | Choose one [Knowledge Hub category](#knowledge-hub-articles) for both translations. |
 | `description_zh` | No | Chinese summary (10-500 chars) |
 | `lang` | No | Body language, either `en` or `zh` |
 | `cover` | No | Cover image path |
@@ -108,6 +109,26 @@ Your Markdown content starts here...
 
 > **Important:** `status` is case-sensitive. `published` works; `Published` or
 > `PUBLISHED` fails validation.
+
+#### Knowledge Hub articles
+
+For articles in `matrixorigin/` that belong in the Knowledge Hub, keep
+`knowledge-hub` as the first tag and choose one category before publishing.
+Use the same key for both languages. Keep ordinary blog articles free of `topic`.
+
+```yaml
+tags: [knowledge-hub]
+topic: docs
+```
+
+| Key | 中文 | English |
+|-----|------|---------|
+| `company` | 公司与产品 | Company & Products |
+| `data` | 数据管理与治理 | Data Management & Governance |
+| `docs` | 文档解析与知识库 | Document Intelligence & Knowledge Base |
+| `models` | 模型服务与推理 | Model Services & Inference |
+| `agents` | AI Agent 与记忆 | AI Agents & Memory |
+| `deploy` | 私有化部署 | Private Deployment |
 
 ### 4. Add images (optional)
 
