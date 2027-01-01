@@ -114,11 +114,32 @@ Your Markdown content starts here...
 
 For articles in `matrixorigin/` that belong in the Knowledge Hub, keep
 `knowledge-hub` as the first tag and choose one category before publishing.
-Use the same key for both languages. Keep ordinary blog articles free of `topic`.
+Keep ordinary blog articles free of `topic`.
+
+You can publish either language first. When a translation exists, use the same
+`topic` in both files and link each version to the other by directory name.
+`pnpm validate` compares topics when both Knowledge Hub articles are published
+and linked through `translations`. Matching `-en` and `-zh` directory names alone
+won't trigger this check.
+
+English example for `matrixorigin/pdf-guide-en/index.md`
 
 ```yaml
+lang: en
 tags: [knowledge-hub]
 topic: docs
+translations:
+  zh: pdf-guide-zh
+```
+
+Chinese example for `matrixorigin/pdf-guide-zh/index.md`
+
+```yaml
+lang: zh
+tags: [knowledge-hub]
+topic: docs
+translations:
+  en: pdf-guide-en
 ```
 
 | Key | 中文 | English |
